@@ -7,7 +7,7 @@
 ##### Cristobal Bonillo Grau
 ---
 >[!Warning]
->Este projecto es hecho con fines academicos
+>Este projecto es hecho con fines academicos, cualquier error en este projecto o posibles bugs/vulnerabilidades no nos hacemos responsables de ellos, usalo con cautela
 ### Este projecto consta de lo siguiente:
 #### 3 servicios principales:
 >Servicio 1: Joomla \
