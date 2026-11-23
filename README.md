@@ -23,7 +23,8 @@ Todo esto montado sobre maquinas en incus las cuales estan automatizadas con JUS
 ---
 ### Diagrama de red
 
-"#falta"
+<img width="827" height="808" alt="image" src="https://github.com/user-attachments/assets/28392a3e-4636-48a2-b1c8-318639f470f5" />
+
 
 --- 
 
