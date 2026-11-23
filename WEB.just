@@ -14,6 +14,12 @@ DB_NEXTCLOUD:="DB-NXCL"
 
 #importar funciones de otros documentos
 import './DNS/DNS.just'
+import './GLPI/GLPI.just'
+import './GLPI/DB_GLPI.just'
+import './JOOMLA/JOOMLA.just'
+import './JOOMLA/DB_JOOMLA.just'
+import './NEXTCLOUD/NEXTCLOUD.just'
+import './NEXTCLOUD/DB_NEXTCLOUD.just'
 
 
 start: base machines
