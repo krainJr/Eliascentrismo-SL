@@ -15,6 +15,7 @@ import './JOOMLA/JOOMLA.just'
 import './JOOMLA/DB_JOOMLA.just'
 import './NEXTCLOUD/NEXTCLOUD.just'
 import './NEXTCLOUD/DB_NEXTCLOUD.just'
+import './NPM/NPM.just'
 
 
 start: base machines
