@@ -1,0 +1,61 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Página-1" id="orwkPSwzzbenInXVsMNT">
+    <mxGraphModel dx="1795" dy="2580" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-31" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;aspect=fixed;" value="" vertex="1">
+          <mxGeometry height="1511" width="1511" x="-394" y="-261" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-33" edge="1" parent="1" source="MtUvhYaLBQGBdxb0fdmY-3" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="MtUvhYaLBQGBdxb0fdmY-29">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-3" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;labelPerimeter=1;" value="&lt;font style=&quot;font-size: 22px;&quot;&gt;NPM&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 22px;&quot;&gt;10.67.33.40&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="78" x="-129" y="473" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-23" edge="1" parent="1" source="MtUvhYaLBQGBdxb0fdmY-5" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="MtUvhYaLBQGBdxb0fdmY-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-5" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;labelPerimeter=1;fontSize=21;" value="GLPI&lt;div&gt;10.67.33.20&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="78" x="295" y="294" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-24" edge="1" parent="1" source="MtUvhYaLBQGBdxb0fdmY-6" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="MtUvhYaLBQGBdxb0fdmY-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-6" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;labelPerimeter=1;fontSize=20;" value="JOOMLA&lt;div&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;10.67.33.10&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="78" x="261" y="-25" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-7" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;labelPerimeter=1;fontSize=22;" value="Nextcloud&lt;div&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;10.67.33.30&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="78" x="290" y="642" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-8" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;labelPerimeter=1;" value="&lt;font style=&quot;font-size: 23px;&quot;&gt;DB-GLPI&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 23px;&quot;&gt;10.67.33.25&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="78" x="812" y="285" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-9" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;labelPerimeter=1;" value="&lt;span style=&quot;font-size: 23px;&quot;&gt;DB-JOOMLA&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-size: 25px;&quot;&gt;10.67.33.15&lt;/span&gt;&lt;span style=&quot;font-size: 23px;&quot;&gt;&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="78" x="769" y="-36" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-12" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;labelPerimeter=1;" value="&lt;span style=&quot;font-size: 23px;&quot;&gt;DB-NEXTCLOUD&lt;/span&gt;&lt;div&gt;&lt;span style=&quot;font-size: 23px;&quot;&gt;10.67.33.35&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="78" x="841" y="642" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-14" edge="1" parent="1" source="MtUvhYaLBQGBdxb0fdmY-5" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.16;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="MtUvhYaLBQGBdxb0fdmY-8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-15" edge="1" parent="1" source="MtUvhYaLBQGBdxb0fdmY-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.16;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="MtUvhYaLBQGBdxb0fdmY-12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-22" edge="1" parent="1" source="MtUvhYaLBQGBdxb0fdmY-9" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.83;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="MtUvhYaLBQGBdxb0fdmY-6">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-26" edge="1" parent="1" source="MtUvhYaLBQGBdxb0fdmY-7" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.86;entryY=0.85;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;endArrow=none;endFill=0;" target="MtUvhYaLBQGBdxb0fdmY-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-29" parent="1" style="sketch=0;html=1;pointerEvents=1;dashed=0;fillColor=#036897;strokeColor=#ffffff;strokeWidth=2;verticalLabelPosition=bottom;verticalAlign=top;align=center;outlineConnect=0;shape=mxgraph.cisco.computers_and_peripherals.pc;labelPerimeter=1;" value="&lt;font style=&quot;font-size: 25px;&quot;&gt;DNS&lt;/font&gt;&lt;div&gt;&lt;font style=&quot;font-size: 25px;&quot;&gt;10.67.33.100&lt;/font&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="78" x="290" y="1023" as="geometry" />
+        </mxCell>
+        <mxCell id="MtUvhYaLBQGBdxb0fdmY-38" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;fontSize=16;" value="&lt;font style=&quot;font-size: 30px;&quot;&gt;10.67.33.0/24&lt;/font&gt;" vertex="1">
+          <mxGeometry height="53" width="238" x="242.5" y="1281" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
