@@ -6,4 +6,4 @@ DNS:="HUSS-HUSS-HUSS"
 
 DNS:
 	#!/bin/bash
-	incus exec {{DNS}} -- echo hola
+	incus exec {{DNS}} -- apt install bind9 -y
