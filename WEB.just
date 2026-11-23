@@ -5,12 +5,7 @@
 NETWORK_NUMBER:="10.67.33"
 NETWORK_NAME:= "Elias-NET"
 PROJECT_NAME:= "Eliascentrismo-SL"
-JOOMLA:="JML"
-DB_JOOMLA:="DB-JML"
-GLPI:="GLPI"
-DB_GLPI:="DB-GLPI"
-NEXTCLOUD:="NXCL"
-DB_NEXTCLOUD:="DB-NXCL"
+
 
 #importar funciones de otros documentos
 import './DNS/DNS.just'
