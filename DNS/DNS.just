@@ -1,7 +1,7 @@
 ################
 # Aplicaciones WEB - Servicios de virtualizacion - DNS 
 ###############
-DNS:="HUSS-HUSS-HUSS"
+DNS:="DNS"
 
 
 DNS-conf:
