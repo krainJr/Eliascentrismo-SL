@@ -4,7 +4,7 @@
 DNS:="HUSS-HUSS-HUSS"
 
 
-DNS-config:
+DNS:
 	#!/bin/bash
 	incus exec {{DNS}} -- apt install bind9 -y
 	incus exec {{DNS}} -- bash -c 'tee /var/cache/bind/named.conf.local << EOF
