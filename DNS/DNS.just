@@ -36,8 +36,8 @@ DNS-conf:
 	EOF'
 	incus exec {{DNS}} -- bash -c 'tee /etc/bind/named.conf.local << EOF
 	options {
-        directory "/var/cache/bind";
-        forwarders { 8.8.8.8; 8.8.4.4; };
+		directory "/var/cache/bind";
+		forwarders { 8.8.8.8; 8.8.4.4; };
 	};
 	EOF'
 	incus exec {{DNS}} -- bash -c 'systemctl restart bind9'
