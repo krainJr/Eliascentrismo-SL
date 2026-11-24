@@ -4,7 +4,7 @@
 DNS:="HUSS-HUSS-HUSS"
 
 
-DNS:
+DNS-conf:
 	#!/bin/bash
 	incus exec {{DNS}} -- apt install bind9 -y
 	incus exec {{DNS}} -- bash -c 'tee /etc/bind/db.eliascentrismo.com << EOF
