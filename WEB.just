@@ -36,7 +36,7 @@ base:
 			ipv6.address=none \
 			ipv4.nat=true \
 			ipv4.dhcp.ranges={{NETWORK_NUMBER}}.150-{{NETWORK_NUMBER}}.200 || true
-machines:
+machines: NPM-create
 	#!/bin/bash
 	#Creamos las maquinas para JOOMLA
 	incus launch images:ubuntu/resolute {{JOOMLA}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.10
