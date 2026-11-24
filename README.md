@@ -17,7 +17,7 @@
 Todo esto montado sobre maquinas en incus las cuales estan automatizadas con JUST
 
 #### También contamos con 2 servicios extra:
->Proxy inverso: NPM
+>Proxy inverso: NPM \
 >DNS
 
 ---
