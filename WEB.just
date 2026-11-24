@@ -51,7 +51,7 @@ machines:
 	incus launch images:ubuntu/resolute {{NPM}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.40 
 	#Creamos el DNS
 	incus launch images:ubuntu/resolute {{DNS}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.100
-conf: DNS
+conf: DNS-conf
 
 destroy:
 	incus project delete {{PROJECT_NAME}} --force
