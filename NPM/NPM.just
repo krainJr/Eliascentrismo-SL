@@ -4,7 +4,7 @@
 
 NPM:="NPM"
 
-NPM-config:
+NPM-conf:
 	#!/bin/bash
 	export mode=generated var_unattended=yes
 	export var_unprivileged=1 \
