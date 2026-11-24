@@ -4,7 +4,7 @@
 
 NPM:="NPM"
 
-NPM-create:
+npm-create:
 	#!/bin/bash
 	export mode=generated var_unattended=yes
 	export var_unprivileged=1 \
@@ -34,3 +34,13 @@ NPM-create:
 	var_template_storage=default \
 	var_container_storage=default
 	bash -c "$(curl -fsSL https://raw.githubusercontent.com/community-scripts/Incus/main/ct/nginxproxymanager.sh)" 
+	incus exec nginxproxymanager -- bash -c 'mkdir -p /etc/systemd/system/npm.service.d'
+	incus exec nginxproxymanager -- bash -c 'tee > /etc/systemd/system/npm.service.d/override.conf <<EOF
+	[Service]
+	Environment="INITIAL_ADMIN_EMAIL=admin@eliascentrismo.com"
+	Environment="INITIAL_ADMIN_PASSWORD=12345678"
+	EOF'
+	incus restart nginxproxymanager
+
+
+npm-conf:
