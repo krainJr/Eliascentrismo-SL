@@ -18,7 +18,7 @@ import './NEXTCLOUD/DB_NEXTCLOUD.just'
 import './NPM/NPM.just'
 
 
-start: base machines
+start: base machines conf
 	incus list
 	incus project list Eliascentrismo-SL
 	incus network list Elias-NET
