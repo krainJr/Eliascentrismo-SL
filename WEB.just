@@ -18,21 +18,24 @@ import './NEXTCLOUD/DB_NEXTCLOUD.just'
 import './NPM/NPM.just'
 
 
-start: base machines
+start: base machines conf
+	incus list
+	incus project list Eliascentrismo-SL
+	incus network list Elias-NET
 
 base:
 	#!/bin/bash 
 	#Creamos un projecto
-	incus project create {{PROJECT_NAME}} --config limits.containers=10
+	incus project create {{PROJECT_NAME}} --config limits.containers=10 || true
 	#Copiamos el perfil por defecto
-	incus profile show default --project default | incus profile edit default --project {{PROJECT_NAME}}
+	incus profile show default --project default | incus profile edit default --project {{PROJECT_NAME}} || true
 	incus project switch {{PROJECT_NAME}}
 	#Creamos Network
 	incus network create {{NETWORK_NAME}} \
 			ipv4.address={{NETWORK_NUMBER}}.1/24 \
 			ipv6.address=none \
 			ipv4.nat=true \
-			ipv4.dhcp.ranges={{NETWORK_NUMBER}}.150-{{NETWORK_NUMBER}}.200
+			ipv4.dhcp.ranges={{NETWORK_NUMBER}}.150-{{NETWORK_NUMBER}}.200 || true
 machines:
 	#!/bin/bash
 	#Creamos las maquinas para JOOMLA
