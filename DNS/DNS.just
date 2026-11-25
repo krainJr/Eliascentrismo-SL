@@ -6,7 +6,7 @@ DNS:="DNS"
 
 DNS-conf:
 	#!/bin/bash
-	incus exec {{DNS}} -- bash -c 'apt install bind9 -y & apt install dnsutils -y & apt install nano -y' 
+	incus exec {{DNS}} -- bash -c 'apt install bind9 dnsutils nano -y' 
 	incus exec {{DNS}} -- bash -c 'tee /etc/bind/db.eliascentrismo.com << EOF
 	\$TTL 3600
 	@       IN  SOA dns.eliascentrismo.com. admin.eliascentrismo.com. (
