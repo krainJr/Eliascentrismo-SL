@@ -3,6 +3,8 @@
 ###############
 
 NPM:="NPM"
+PROJECT:="Eliascentrismo-SL"
+
 
 npm-create:
 	#!/bin/bash
