@@ -56,7 +56,7 @@ machines:
 	fi
 	#Creamos el DNS
 	incus launch images:ubuntu/resolute {{DNS}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.100
-conf: DNS-conf
+conf: DNS-conf joomla-db
 
 destroy:
 	incus project delete {{PROJECT_NAME}} --force
