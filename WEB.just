@@ -5,7 +5,7 @@
 NETWORK_NUMBER:="10.67.33"
 NETWORK_NAME:= "Elias-NET"
 PROJECT_NAME:= "Eliascentrismo-SL"
-fichero:= "WEB:JUST"
+fichero:= "WEB:just"
 
 
 #importar funciones de otros documentos
@@ -37,7 +37,7 @@ base:
 			ipv6.address=none \
 			ipv4.nat=true \
 			ipv4.dhcp.ranges={{NETWORK_NUMBER}}.150-{{NETWORK_NUMBER}}.200 || true
-machines:
+machines: 
 	#!/bin/bash
 	#Creamos las maquinas para JOOMLA
 	incus launch images:ubuntu/resolute {{JOOMLA}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.10
@@ -50,13 +50,13 @@ machines:
 	incus launch images:ubuntu/resolute {{DB_NEXTCLOUD}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.35
 	#Creamos la maquina NPM
 	if incus list --format csv | grep -q "^nginxproxymanager,"; then
-		echo "La máquina nginxproxymanager existe"
+		just -f {{{fichero}} npm-create
 	else
 		echo "La máquina nginxproxymanager no existe"
 	fi
 	#Creamos el DNS
 	incus launch images:ubuntu/resolute {{DNS}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.100
-conf: DNS-conf joomla-db install-joomla
+conf: dns-conf joomla-db install-joomla
 
 destroy:
 	incus project delete {{PROJECT_NAME}} --force

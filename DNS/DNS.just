@@ -1,10 +1,10 @@
 ################
 # Aplicaciones WEB - Servicios de virtualizacion - DNS 
 ###############
-DNS:="DNS"
+DNS:="dns"
 
 
-DNS-conf:
+dns-conf:
 	#!/bin/bash
 	incus exec {{DNS}} -- bash -c 'apt install bind9 dnsutils nano -y' 
 	incus exec {{DNS}} -- bash -c 'tee /etc/bind/db.eliascentrismo.com << EOF
