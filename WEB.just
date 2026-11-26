@@ -5,7 +5,7 @@
 NETWORK_NUMBER:="10.67.33"
 NETWORK_NAME:= "Elias-NET"
 PROJECT_NAME:= "Eliascentrismo-SL"
-fichero:= "WEB:just"
+fichero:= "WEB.just"
 
 
 #importar funciones de otros documentos
@@ -21,8 +21,8 @@ import './NPM/NPM.just'
 
 start: base machines conf
 	incus list
-	incus project list Eliascentrismo-SL
-	incus network list Elias-NET
+	incus project list {{PROJECT_NAME}}
+	incus network list {{NETWORK_NAME}}
 
 base:
 	#!/bin/bash 
@@ -50,14 +50,17 @@ machines:
 	incus launch images:ubuntu/resolute {{DB_NEXTCLOUD}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.35
 	#Creamos la maquina NPM
 	if incus list --format csv | grep -q "^nginxproxymanager,"; then
-		just -f {{{fichero}} npm-create
+		echo "La máquina nginxproxymanager existe"
 	else
-		echo "La máquina nginxproxymanager no existe"
+		just -f {{fichero}} npm-create
 	fi
 	#Creamos el DNS
 	incus launch images:ubuntu/resolute {{DNS}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.100
+
 conf: dns-conf joomla-db install-joomla
+	echo "configuracion"
 
 destroy:
+	#!/bin/bash
 	incus project delete {{PROJECT_NAME}} --force
 	incus network delete {{NETWORK_NAME}}
