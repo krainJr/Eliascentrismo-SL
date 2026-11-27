@@ -47,7 +47,7 @@ npm-create:
 
 npm-conf script='sede-eliascentrismo-com':
 	#!/bin/bash
-	incus push NPM/{{script}}.sh
+	incus file push NPM/{{script}}.sh nginxproxymanager/tmp
 	incus exec nginxproxymanager -- bash "
 	chmod +x /tmp/{{script}}.sh 
 	/tmp/{{script}}.sh
