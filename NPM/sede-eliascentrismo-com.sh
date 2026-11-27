@@ -2,7 +2,7 @@
 	TOKEN=$(curl -s -X POST http://127.0.0.1:81/api/tokens \
 	-H "Content-Type: application/json" \
 	-d '{"identity":"admin@eliascentrismo.com","secret":"12345678"}' | jq -r .token)
-	curl -X POST http://127.0.0.1:81/api/nginx/proxy-hosts   -H "Authorization: Bearer $TOKEN"   -H "Content-Type: application/json"   -d '{ \
+	curl -X POST http://127.0.0.1:81/api/nginx/proxy-hosts   -H "Authorization: Bearer $TOKEN"   -H "Content-Type: application/json"   -d '{
 		"domain_names": ["sede.eliascentrismo.com"],
 		"forward_scheme": "http",
 		"forward_host": "10.67.33.10",

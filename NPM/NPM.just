@@ -5,6 +5,7 @@
 NPM:="npm"
 PROJECT:="Eliascentrismo-SL"
 ip :="10.67.33.182"
+ruta :="$(pwd)"
 
 npm-create:
 	#!/bin/bash
@@ -47,8 +48,8 @@ npm-create:
 
 npm-conf script='sede-eliascentrismo-com':
 	#!/bin/bash
-	incus file push NPM/{{script}}.sh nginxproxymanager/tmp
-	incus exec nginxproxymanager -- bash "
-	chmod +x /tmp/{{script}}.sh 
-	/tmp/{{script}}.sh
-	"
+	incus file push {{ruta}}/{{script}}.sh nginxproxymanager/bin
+	incus exec nginxproxymanager -- bash -c "chmod +x /bin/{{script}}.sh \
+	&& bash /bin/{{script}}.sh"
+npm-test:
+	echo {{ruta}}

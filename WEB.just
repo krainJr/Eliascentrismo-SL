@@ -59,6 +59,10 @@ machines:
 
 conf: dns-conf joomla-db install-joomla
 	echo "configuracion"
+	just -f {{fichero}} npm-conf sede-eliascentrismo-com
+
+cliente: #crea un cliente para comprobaciones internas
+
 
 destroy:
 	#!/bin/bash
