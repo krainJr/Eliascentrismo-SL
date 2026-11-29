@@ -8,6 +8,7 @@ NETWORK_NUMBER:="10.67.33"
 NETWORK_NAME:= "Elias-NET"
 PROJECT_NAME:= "Eliascentrismo-SL"
 fichero:= "WEB.just"
+ROOT := justfile_directory()
 
 
 #importar funciones de otros documentos
@@ -59,9 +60,10 @@ machines:
 	#Creamos el DNS
 	incus launch images:ubuntu/resolute {{DNS}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.100
 
-conf: dns-conf joomla-db install-joomla
+conf: dns-conf joomla-db install-joomla configure-joomla
+	#!/bin/bash
 	echo "configuracion"
-	just -f {{fichero}} npm-conf sede-eliascentrismo-com
+	just -f {{fichero}} npm-conf "{{justfile_directory()}}/NPM" sede-eliascentrismo-com
 
 cliente: #crea un cliente para comprobaciones internas
 

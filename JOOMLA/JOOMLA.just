@@ -13,7 +13,7 @@ install-joomla:
 	#!/bin/bash
 	incus exec {{ JOOMLA }} -- bash -c 'apt-get update && apt-get install -y mariadb-client apache2 php libapache2-mod-php php-mysql php-xml php-mbstring php-zip php-gd php-curl unzip'
 	incus exec {{ JOOMLA }} -- bash -c 'cd /tmp && curl -LO https://downloads.joomla.org/cms/joomla6/6-2-1/Joomla_6-2-1-Stable-Full_Package.zip?format=zip && unzip -q Joomla_*.zip -d /var/www/html && chown -R www-data:www-data /var/www/html && systemctl restart apache2'
-	incus exec {{ JOOMLA }} -- bash -c 'rm /var/www/html/index.html'
+	incus exec {{ JOOMLA }} -- bash -c 'rm -f /var/www/html/index.html'
 
 configure-joomla:
 	#!/bin/bash
