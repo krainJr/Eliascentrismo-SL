@@ -1,12 +1,12 @@
 ################
 # Aplicaciones WEB - Servicios de virtualizacion - DNS 
 ###############
-DNS:="DNS"
+DNS:="dns"
 
 
-DNS-conf:
+dns-conf:
 	#!/bin/bash
-	incus exec {{DNS}} -- bash -c 'apt install bind9 -y & apt install dnsutils -y & apt install nano -y' 
+	incus exec {{DNS}} -- bash -c 'apt install bind9 dnsutils nano -y' 
 	incus exec {{DNS}} -- bash -c 'tee /etc/bind/db.eliascentrismo.com << EOF
 	\$TTL 3600
 	@       IN  SOA dns.eliascentrismo.com. admin.eliascentrismo.com. (
@@ -34,7 +34,7 @@ DNS-conf:
 		file "/etc/bind/db.eliascentrismo.com";
 	};
 	EOF'
-	incus exec {{DNS}} -- bash -c 'tee /etc/bind/named.conf.local << EOF
+	incus exec {{DNS}} -- bash -c 'tee /etc/bind/named.conf.options << EOF
 	options {
 		directory "/var/cache/bind";
 		forwarders { 8.8.8.8; 8.8.4.4; };

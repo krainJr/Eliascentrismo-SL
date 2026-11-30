@@ -2,7 +2,11 @@
 # Aplicaciones WEB - Servicios de virtualizacion - NPM
 ###############
 
-NPM:="NPM"
+NPM:="npm"
+PROJECT:="Eliascentrismo-SL"
+ip :="10.67.33.182"
+ruta :="$(pwd)"
+
 
 npm-create:
 	#!/bin/bash
@@ -12,8 +16,8 @@ npm-create:
 	var_ram=4192 \
 	var_disk=20 \
 	var_brg=Elias-NET \
-	var_net=10.67.30.40/24 \
-	var_gateway=10.67.30.1 \
+	var_net=10.67.33.40/24 \
+	var_gateway=10.67.33.1 \
 	var_ipv6_method=disable \
 	var_ssh=no \
 	var_apt_cacher=no \
@@ -43,4 +47,9 @@ npm-create:
 	incus restart nginxproxymanager
 
 
-npm-conf:
+npm-conf ruta script='sede-eliascentrismo-com':
+	#!/bin/bash
+	incus file push "{{ruta}}/{{script}}.sh" nginxproxymanager/bin/
+	incus exec nginxproxymanager -- bash -c "chmod +x /bin/{{script}}.sh && bash /bin/{{script}}.sh"
+npm-test:
+	echo {{ruta}}

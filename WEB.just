@@ -2,10 +2,13 @@
 # Aplicaciones WEB - Servicios de virtualizacion - Base construccion 
 ###############
 
+set dotenv-load := true
+#set dotenv-required := true
 NETWORK_NUMBER:="10.67.33"
 NETWORK_NAME:= "Elias-NET"
 PROJECT_NAME:= "Eliascentrismo-SL"
-fichero:= "WEB:JUST"
+fichero:= "WEB.just"
+ROOT := justfile_directory()
 
 
 #importar funciones de otros documentos
@@ -21,8 +24,8 @@ import './NPM/NPM.just'
 
 start: base machines conf
 	incus list
-	incus project list Eliascentrismo-SL
-	incus network list Elias-NET
+	incus project list {{PROJECT_NAME}}
+	incus network list {{NETWORK_NAME}}
 
 base:
 	#!/bin/bash 
@@ -37,7 +40,7 @@ base:
 			ipv6.address=none \
 			ipv4.nat=true \
 			ipv4.dhcp.ranges={{NETWORK_NUMBER}}.150-{{NETWORK_NUMBER}}.200 || true
-machines:
+machines: 
 	#!/bin/bash
 	#Creamos las maquinas para JOOMLA
 	incus launch images:ubuntu/resolute {{JOOMLA}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.10
@@ -52,12 +55,20 @@ machines:
 	if incus list --format csv | grep -q "^nginxproxymanager,"; then
 		echo "La máquina nginxproxymanager existe"
 	else
-		echo "La máquina nginxproxymanager no existe"
+		just -f {{fichero}} npm-create
 	fi
 	#Creamos el DNS
 	incus launch images:ubuntu/resolute {{DNS}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.100
-conf: DNS-conf
+
+conf: dns-conf joomla-db install-joomla configure-joomla
+	#!/bin/bash
+	echo "configuracion"
+	just -f {{fichero}} npm-conf "{{justfile_directory()}}/NPM" sede-eliascentrismo-com
+
+cliente: #crea un cliente para comprobaciones internas
+
 
 destroy:
+	#!/bin/bash
 	incus project delete {{PROJECT_NAME}} --force
 	incus network delete {{NETWORK_NAME}}
