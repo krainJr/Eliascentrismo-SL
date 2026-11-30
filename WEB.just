@@ -3,7 +3,7 @@
 ###############
 
 set dotenv-load := true
-set dotenv-required := true
+#set dotenv-required := true
 NETWORK_NUMBER:="10.67.33"
 NETWORK_NAME:= "Elias-NET"
 PROJECT_NAME:= "Eliascentrismo-SL"
