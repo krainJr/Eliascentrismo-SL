@@ -4,7 +4,7 @@
 DB_JOOMLA:="db-joomla"
 DB_NAME   := "joomla"
 DB_USER   := "joomla"
-DB_HOST   := "%" 
+DB_HOST   := "10.67.33.10" 
 
 joomla-db:
   #!/bin/bash
