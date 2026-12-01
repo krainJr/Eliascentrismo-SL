@@ -14,7 +14,6 @@ ROOT := justfile_directory()
 #importar funciones de otros documentos
 import './DNS/DNS.just'
 import './GLPI/GLPI.just'
-import './GLPI/DB_GLPI.just'
 import './JOOMLA/JOOMLA.just'
 import './JOOMLA/DB_JOOMLA.just'
 import './NEXTCLOUD/NEXTCLOUD.just'
@@ -42,12 +41,12 @@ base:
 			ipv4.dhcp.ranges={{NETWORK_NUMBER}}.150-{{NETWORK_NUMBER}}.200 || true
 machines: 
 	#!/bin/bash
+	incus project switch {{PROJECT_NAME}}
 	#Creamos las maquinas para JOOMLA
 	incus launch images:ubuntu/resolute {{JOOMLA}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.10
 	incus launch images:ubuntu/resolute {{DB_JOOMLA}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.15
 	#Creamos las maquinas para GLPI
 	incus launch images:ubuntu/resolute {{GLPI}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.20
-	incus launch images:ubuntu/resolute {{DB_GLPI}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.25
 	#Creamos las maquinas para NEXTCLOUD
 	incus launch images:ubuntu/resolute {{NEXTCLOUD}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.30
 	incus launch images:ubuntu/resolute {{DB_NEXTCLOUD}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.35
@@ -62,11 +61,14 @@ machines:
 
 conf: dns-conf joomla-db install-joomla configure-joomla
 	#!/bin/bash
+	incus project switch {{PROJECT_NAME}}
 	echo "configuracion"
 	just -f {{fichero}} npm-conf "{{justfile_directory()}}/NPM" sede-eliascentrismo-com
+	incus network set {{NETWORK_NAME}} dns.nameservers=10.67.33.100
 
 cliente: #crea un cliente para comprobaciones internas
-
+	#!/bin/bash
+	incus launch images:ubuntu/resolute/desktop/amd64 --vm cliente -c limits.cpu=2 -c limits.memory=3GiB --project {{PROJECT_NAME}} --network {{NETWORK_NAME}}	
 
 destroy:
 	#!/bin/bash
