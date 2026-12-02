@@ -8,6 +8,7 @@ SITE_NAME   := "Mi Joomla"
 ADMIN_USER  := "Administrador"
 ADMIN_LOGIN := "admin"
 ADMIN_EMAIL := "admin@ejemplo.com"
+ADMIN_PASS := "y£^/+%6MD31RZ8Ys"
 
 install-joomla:
 	#!/bin/bash
@@ -17,23 +18,20 @@ install-joomla:
 
 configure-joomla:
 	#!/bin/bash
-	: "${DB_PASS:?Define DB_PASS en .env}"
-	: "${ADMIN_PASS:?Define ADMIN_PASS en .env}"
-
-	 incus exec {{JOOMLA }} --env DB_PASS="$DB_PASS" --env ADMIN_PASS="$ADMIN_PASS" -- bash -c '
+	incus exec {{JOOMLA}} -- bash -c '
 	cd /var/www/html
 	php installation/joomla.php install -n \
-	  --site-name="'"{{SITE_NAME}}"'" \
-	  --admin-user="'"{{ADMIN_USER}}"'" \
-	  --admin-username="'"{{ADMIN_LOGIN}}"'" \
-	  --admin-password="$ADMIN_PASS" \
-	  --admin-email="'"{{ADMIN_EMAIL}}"'" \
-	  --db-type=mysqli \
-	  --db-host="'"{{DB_IP}}"'" \
-	  --db-user="'"{{DB_USER}}"'" \
-	  --db-pass="$DB_PASS" \
-	  --db-name="'"{{DB_NAME}}"'" \
-	  --db-prefix="'"{{DB_PREFIX}}"'" \
-	  --db-encryption=0
+		--site-name="'"{{SITE_NAME}}"'" \
+		--admin-user="'"{{ADMIN_USER}}"'" \
+		--admin-username="'"{{ADMIN_LOGIN}}"'" \
+		--admin-password="'"{{ADMIN_PASS}}"'" \
+		--admin-email="'"{{ADMIN_EMAIL}}"'" \
+		--db-type=mysqli \
+		--db-host="'"{{DB_IP}}"'" \
+		--db-user="'"{{DB_USER}}"'" \
+		--db-pass="'"{{DB_PASS}}"'" \
+		--db-name="'"{{DB_NAME}}"'" \
+		--db-prefix="'"{{DB_PREFIX}}"'" \
+		--db-encryption=0
 	rm -rf /var/www/html/installation
 	chown -R www-data:www-data /var/www/html'

@@ -16,8 +16,8 @@ import './DNS/DNS.just'
 import './GLPI/GLPI.just'
 import './JOOMLA/JOOMLA.just'
 import './JOOMLA/DB_JOOMLA.just'
-import './NEXTCLOUD/NEXTCLOUD.just'
-import './NEXTCLOUD/DB_NEXTCLOUD.just'
+import './NEXTCLOUD/nextcloud.just'
+import './NEXTCLOUD/db_nextcloud.just'
 import './NPM/NPM.just'
 
 
@@ -49,7 +49,8 @@ machines:
 	incus launch images:ubuntu/resolute {{GLPI}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.20
 	#Creamos las maquinas para NEXTCLOUD
 	incus launch images:ubuntu/resolute {{NEXTCLOUD}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.30
-	incus launch images:ubuntu/resolute {{DB_NEXTCLOUD}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.35
+	incus launch images:ubuntu/resolute {{DB_NEXTCLOUD_CONTAINER}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.35
+
 	#Creamos la maquina NPM
 	if incus list --format csv | grep -q "^nginxproxymanager,"; then
 		echo "La máquina nginxproxymanager existe"
@@ -59,7 +60,7 @@ machines:
 	#Creamos el DNS
 	incus launch images:ubuntu/resolute {{DNS}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.100
 
-conf: dns-conf joomla-db install-joomla configure-joomla
+conf: dns-conf joomla-db install-joomla configure-joomla nextcloud-db create-nextcloud
 	#!/bin/bash
 	incus project switch {{PROJECT_NAME}}
 	echo "configuracion"

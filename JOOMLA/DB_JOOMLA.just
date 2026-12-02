@@ -5,6 +5,7 @@ DB_JOOMLA:="db-joomla"
 DB_NAME   := "joomla"
 DB_USER   := "joomla"
 DB_HOST   := "10.67.33.10" 
+DB_PASS:= "default"
 
 joomla-db:
   #!/bin/bash
@@ -21,9 +22,8 @@ joomla-db:
 
   incus exec {{DB_JOOMLA}} -- mysql -u root <<SQL
   CREATE DATABASE IF NOT EXISTS {{DB_NAME}} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-  CREATE USER IF NOT EXISTS '{{DB_USER}}'@'{{DB_HOST}}' IDENTIFIED BY '${DB_PASS}';
+  CREATE USER IF NOT EXISTS '{{DB_USER}}'@'{{DB_HOST}}' IDENTIFIED BY '{{DB_PASS}}';
   GRANT ALL PRIVILEGES ON {{DB_NAME}}.* TO '{{DB_USER}}'@'{{DB_HOST}}';
   FLUSH PRIVILEGES;
   SQL
-
 
