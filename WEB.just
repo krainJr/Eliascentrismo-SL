@@ -19,6 +19,7 @@ import './JOOMLA/DB_JOOMLA.just'
 import './NEXTCLOUD/nextcloud.just'
 import './NEXTCLOUD/db_nextcloud.just'
 import './NPM/NPM.just'
+import './kuma/kuma.just'
 
 
 start: base machines conf
@@ -51,6 +52,15 @@ machines:
 	incus launch images:ubuntu/resolute {{NEXTCLOUD}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.30
 	incus launch images:ubuntu/resolute {{DB_NEXTCLOUD_CONTAINER}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.35
 
+	#Creamos monitorización
+	if incus list --format csv | grep -q "^uptimekuma,"; then
+		echo "La máquina uptime kuma existe"
+	else
+		just -f {{fichero}} kuma-create
+	fi
+
+
+
 	#Creamos la maquina NPM
 	if incus list --format csv | grep -q "^nginxproxymanager,"; then
 		echo "La máquina nginxproxymanager existe"
@@ -60,7 +70,7 @@ machines:
 	#Creamos el DNS
 	incus launch images:ubuntu/resolute {{DNS}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.100
 
-conf: dns-conf joomla-db install-joomla configure-joomla nextcloud-db create-nextcloud
+conf: dns-conf joomla-db install-joomla configure-joomla nextcloud-db create-nextcloud npm-selfsigned
 	#!/bin/bash
 	incus project switch {{PROJECT_NAME}}
 	echo "configuracion"

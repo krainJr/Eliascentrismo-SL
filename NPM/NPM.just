@@ -46,10 +46,31 @@ npm-create:
 	EOF'
 	incus restart nginxproxymanager
 
-
+	
 npm-conf ruta script='sede-eliascentrismo-com':
 	#!/bin/bash
 	incus file push "{{ruta}}/{{script}}.sh" nginxproxymanager/bin/
 	incus exec nginxproxymanager -- bash -c "chmod +x /bin/{{script}}.sh && bash /bin/{{script}}.sh"
 npm-test:
 	echo {{ruta}}
+
+npm-selfsigned:
+	#!/bin/bash
+	mkdir -p $(pwd)/ssl
+	openssl req -x509 -nodes -days 3650 \
+	-newkey rsa:2048 \
+	-keyout $(pwd)/ssl/nginx.key \
+	-out $(pwd)/ssl/nginx.crt \
+	-subj "/CN=localhost"
+
+
+fail2ban:
+	#!/bin/bash
+#	incus exec nginxproxymanager -- bash -c "apt-get update && apt-get install -y fail2ban"
+#	incus exec nginxproxymanager -- bash -c "mkdir -p /etc/fail2ban/filter.d"
+#	incus exec nginxproxymanager -- bash -c "mkdir -p /etc/fail2ban/jail.d"
+#	incus exec nginxproxymanager -- bash -c "cp fail2ban/filters/*.conf /etc/fail2ban/filter.d/"
+#	incus exec nginxproxymanager -- bash -c "cp fail2ban/jails/*.local /etc/fail2ban/jail.d/"
+#	incus exec nginxproxymanager -- bash -c "chmod 644 /etc/fail2ban/filter.d/*.conf"
+#	incus exec nginxproxymanager -- bash -c "chmod 644 /etc/fail2ban/jail.d/*.local"
+#	incus exec nginxproxymanager -- bash -c "systemctl enable fail2ban && systemctl restart fail2ban"
