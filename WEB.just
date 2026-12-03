@@ -20,6 +20,7 @@ import './NEXTCLOUD/nextcloud.just'
 import './NEXTCLOUD/db_nextcloud.just'
 import './NPM/NPM.just'
 import './kuma/kuma.just'
+import './co-re.just'
 
 
 start: base machines conf

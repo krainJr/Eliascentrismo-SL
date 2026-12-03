@@ -1,4 +1,4 @@
 .env
 *.env
 *sublime*
-latest.tar.bz2
+*.tar.gz*
