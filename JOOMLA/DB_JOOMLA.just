@@ -17,6 +17,19 @@ joomla-db:
       systemctl enable --now mysql
     '
 
+  # Bloque seguridad bloquea todos los intentos a mysql
+  incus exec {{DB_JOOMLA}} -- bash -c "
+      apt update
+      apt install -y nftables
+
+      nft add table inet project_fw
+      nft 'add chain inet project_fw input { type filter hook input priority 10; policy accept; }'
+      nft add rule inet project_fw input iifname lo accept
+      nft add rule inet project_fw input ct state established,related accept
+      nft add rule inet project_fw input ip saddr 10.67.33.10 tcp dport 3306 accept
+      nft add rule inet project_fw input tcp dport 3306 drop
+  "
+
   incus exec {{DB_JOOMLA}} -- bash -c "sed -i 's/^bind-address.*/bind-address = 0.0.0.0/' /etc/mysql/mysql.conf.d/mysqld.cnf"
   incus exec {{DB_JOOMLA}} -- systemctl restart mysql
 

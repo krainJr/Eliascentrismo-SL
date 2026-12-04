@@ -18,3 +18,11 @@ nextcloud-db:
 	incus exec {{DB_NEXTCLOUD_CONTAINER}} -- mariadb -e "DROP USER IF EXISTS '{{DB_NEXTCLOUD_USER}}'@'%';"
 	incus exec {{DB_NEXTCLOUD_CONTAINER}} -- bash -c "sed -i 's/^bind-address.*/bind-address = 0.0.0.0/' /etc/mysql/mariadb.conf.d/50-server.cnf"
 	incus exec {{DB_NEXTCLOUD_CONTAINER}} -- systemctl restart mariadb
+	incus exec {{DB_NEXTCLOUD_CONTAINER}} -- apt install -y nftables
+	incus exec {{DB_NEXTCLOUD_CONTAINER}} -- nft add table inet project_fw
+	incus exec {{DB_NEXTCLOUD_CONTAINER}} -- nft 'add chain inet project_fw input { type filter hook input priority 10; policy accept; }'
+	incus exec {{DB_NEXTCLOUD_CONTAINER}} -- nft add rule inet project_fw input iifname lo accept
+	incus exec {{DB_NEXTCLOUD_CONTAINER}} -- nft add rule inet project_fw input ct state established,related accept
+	incus exec {{DB_NEXTCLOUD_CONTAINER}} -- nft add rule inet project_fw input ip saddr 10.67.33.30 tcp dport 3306 accept
+	incus exec {{DB_NEXTCLOUD_CONTAINER}} -- nft add rule inet project_fw input tcp dport 3306 drop
+
