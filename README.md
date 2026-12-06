@@ -32,8 +32,3 @@ Todo esto montado sobre maquinas en incus las cuales estan automatizadas con JUS
 
 --- 
 
-
-
-
->[!CAUTION]
->Elias es un bebito peligroso
