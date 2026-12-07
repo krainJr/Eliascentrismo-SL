@@ -80,6 +80,7 @@ conf: dns-conf joomla-db install-joomla configure-joomla nextcloud-db create-nex
 	incus project switch {{PROJECT_NAME}}
 	echo "configuracion"
 	just -f {{fichero}} npm-conf "{{justfile_directory()}}/NPM" sede-eliascentrismo-com
+	just -f {{fichero}} npm-conf "{{justfile_directory()}}/NPM" administracion-eliascentrismo-com
 	incus network set {{NETWORK_NAME}} dns.nameservers=10.67.33.100
 
 cliente: #crea un cliente para comprobaciones internas
