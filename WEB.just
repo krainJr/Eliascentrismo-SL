@@ -59,11 +59,11 @@ machines:
 	fi
 
 	#Creamos GLPI
-        if incus list --format csv | grep -q "^glpi,"; then
-                echo "La máquina uptime kuma existe"
-        else
-                just -f {{fichero}} glpi-crear
-        fi
+	if incus list --format csv | grep -q "^glpi,"; then
+		echo "La máquina uptime kuma existe"
+	else
+		just -f {{fichero}} glpi-crear
+	fi
 
 
 	#Creamos la maquina NPM
@@ -84,7 +84,7 @@ conf: dns-conf joomla-db install-joomla configure-joomla nextcloud-db create-nex
 
 cliente: #crea un cliente para comprobaciones internas
 	#!/bin/bash
-	incus launch images:ubuntu/resolute/desktop/amd64 --vm cliente -c limits.cpu=2 -c limits.memory=3GiB --project {{PROJECT_NAME}} --network {{NETWORK_NAME}}	
+	incus launch images:ubuntu/resolute/desktop/amd64 --vm cliente -c limits.cpu=2 -c limits.memory=3GiB --project {{PROJECT_NAME}} --network {{NETWORK_NAME}}      
 
 destroy:
 	#!/bin/bash
