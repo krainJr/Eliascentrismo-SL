@@ -47,8 +47,6 @@ machines:
 	#Creamos las maquinas para JOOMLA
 	incus launch images:ubuntu/resolute {{JOOMLA}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.10
 	incus launch images:ubuntu/resolute {{DB_JOOMLA}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.15
-	#Creamos las maquinas para GLPI
-	incus launch images:ubuntu/resolute {{GLPI}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.20
 	#Creamos las maquinas para NEXTCLOUD
 	incus launch images:ubuntu/resolute {{NEXTCLOUD}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.30
 	incus launch images:ubuntu/resolute {{DB_NEXTCLOUD_CONTAINER}} --network={{NETWORK_NAME}} --device eth0,ipv4.address={{NETWORK_NUMBER}}.35
@@ -60,6 +58,12 @@ machines:
 		just -f {{fichero}} kuma-create
 	fi
 
+	#Creamos GLPI
+        if incus list --format csv | grep -q "^glpi,"; then
+                echo "La máquina uptime kuma existe"
+        else
+                just -f {{fichero}} glpi-crear
+        fi
 
 
 	#Creamos la maquina NPM
