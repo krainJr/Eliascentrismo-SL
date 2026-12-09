@@ -25,6 +25,7 @@ dns-conf:
 	nextcloud      	IN  A       10.67.33.30
 	db-nextcloud    IN  A       10.67.33.35
 	npm 			IN  A 		10.67.33.40
+	kuma			IN	A		10.67.33.5
 	sede			IN 	CNAME 	npm.eliascentrismo.com.
 	administracion	IN  CNAME 	npm.eliascentrismo.com.
 	EOF'
