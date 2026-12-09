@@ -42,7 +42,7 @@ npm-create:
 	incus exec nginxproxymanager -- bash -c 'tee > /etc/systemd/system/npm.service.d/override.conf <<EOF
 	[Service]
 	Environment="INITIAL_ADMIN_EMAIL=admin@eliascentrismo.com"
-	Environment="INITIAL_ADMIN_PASSWORD=12345678"
+	Environment="INITIAL_ADMIN_PASSWORD=3Scr1b@n0"
 	EOF'
 	incus restart nginxproxymanager
 
