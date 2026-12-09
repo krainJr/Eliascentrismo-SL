@@ -5,7 +5,7 @@ DB_JOOMLA:="db-joomla"
 DB_NAME   := "joomla"
 DB_USER   := "joomla"
 DB_HOST   := "10.67.33.10" 
-DB_PASS:= "default"
+DB_PASS:= "CwUy277h50ww"
 
 joomla-db:
   #!/bin/bash
