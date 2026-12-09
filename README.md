@@ -1,4 +1,4 @@
-<img width="1152" height="1347" alt="diagrama-red-corregido" src="https://github.com/user-attachments/assets/17e20fb5-f653-4402-ac14-4a2314ff1768" /># Eliascentrismo-SL
+# Eliascentrismo-SL
 
 > Proyecto académico de 2.º de Administración de Sistemas Informáticos
 > en Red (ASIR).
@@ -50,10 +50,8 @@ organizada y repetible.
 
 ### Diagrama de red
 
-![Diagrama de red del
-proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1152" height="1347" viewBox="0 0 1152 1347" role="img" aria-labelledby="title desc">
-  <title id="title">Diagrama de red corregido</title>
-  <desc id="desc">Diagrama de red 10.67.33.0/24. Las conexiones de Joomla y db-joomla son independientes y RT Incus tiene una sola conexión al switch.</desc>
+<img width="1152" height="1347" alt="diagrama-red-corregido" src="https://github.com/user-attachments/assets/17e20fb5-f653-4402-ac14-4a2314ff1768" />
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1152" height="1347" viewBox="0 0 1152 1347" role="img" aria-labelledby="title desc">
   <defs>
     <linearGradient id="cardFill" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0" stop-color="#fff"/>
@@ -82,16 +80,6 @@ proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.or
       <path d="M48 71V78M39 80H58" stroke="#1265a9" stroke-width="4" stroke-linecap="round"/>
       <path d="M27 89L38 85L48 89" fill="none" stroke="#1265a9" stroke-width="3" stroke-linecap="round"/>
     </symbol>
-    <style>
-      .card { fill: url(#cardFill); stroke: #1768ad; stroke-width: 3.5; }
-      .cardRule { stroke: #d3dce2; stroke-width: 1.5; }
-      .line { fill: none; stroke: #050505; stroke-width: 4; stroke-linecap: square; stroke-linejoin: miter; }
-      .title { font: 700 22px Arial, Helvetica, sans-serif; fill: #101820; text-anchor: middle; }
-      .smallTitle { font: 700 20px Arial, Helvetica, sans-serif; fill: #101820; text-anchor: middle; }
-      .detail { font: 20px Arial, Helvetica, sans-serif; fill: #101820; text-anchor: middle; }
-      .port { font: 18px Arial, Helvetica, sans-serif; fill: #101820; text-anchor: middle; }
-      .compactPort { font: 16px Arial, Helvetica, sans-serif; fill: #101820; text-anchor: middle; }
-    </style>
   </defs>
 
   <!-- Fondo y área de la red -->
@@ -101,7 +89,7 @@ proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.or
   <!-- Subred -->
   <g filter="url(#shadow)">
     <rect x="394" y="2" width="365" height="70" rx="7" fill="#fff" stroke="#31536b" stroke-width="4"/>
-    <text x="576" y="51" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#15191d">10.67.33.0/24</text>
+    <text x="576" y="51" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="700" fill="#15191d"></text>
   </g>
 
   <!-- Conexiones superiores independientes -->
@@ -125,10 +113,8 @@ proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.or
     <rect x="218" y="163" width="270" height="29" rx="4" fill="#eef2f5"/>
     <rect x="218" y="193" width="270" height="29" rx="4" fill="#e2e8ed"/>
     <use xlink:href="#serverIcon" x="214" y="91" width="78" height="99"/>
-    <text class="title" x="380" y="127">Uptime Kuma</text>
-    <text class="detail" x="380" y="151">uptimekuma</text>
-    <text class="detail" x="380" y="185">10.67.33.5</text>
-    <text class="port" x="380" y="215">3001/TCP — Monitorización</text>
+    <text class="detail" x="380" y="185"></text>
+    <text class="port" x="380" y="215"></text>
   </g>
 
   <!-- Joomla -->
@@ -137,10 +123,10 @@ proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.or
     <rect x="530" y="163" width="244" height="29" rx="4" fill="#eef2f5"/>
     <rect x="530" y="193" width="244" height="29" rx="4" fill="#e2e8ed"/>
     <use xlink:href="#serverIcon" x="526" y="92" width="76" height="98"/>
-    <text class="title" x="661" y="126">Joomla</text>
-    <text class="detail" x="661" y="151">jml / joomla</text>
-    <text class="detail" x="661" y="185">10.67.33.10</text>
-    <text class="port" x="661" y="215">80/TCP — Web HTTP</text>
+    <text class="title" x="661" y="126"></text>
+    <text class="detail" x="661" y="151"></text>
+    <text class="detail" x="661" y="185"></text>
+    <text class="port" x="661" y="215"></text>
   </g>
 
   <!-- Base de datos Joomla -->
@@ -149,11 +135,11 @@ proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.or
     <rect x="819" y="163" width="306" height="29" rx="4" fill="#eef2f5"/>
     <rect x="819" y="193" width="306" height="29" rx="4" fill="#e2e8ed"/>
     <use xlink:href="#serverIcon" x="815" y="92" width="76" height="98"/>
-    <text class="smallTitle" x="1008" y="122">Base de datos de</text>
-    <text class="smallTitle" x="1008" y="145">Joomla</text>
-    <text class="detail" x="1008" y="171">db-joomla</text>
-    <text class="detail" x="1008" y="197">10.67.33.15</text>
-    <text class="port" x="1008" y="219">3306/TCP — MySQL</text>
+    <text class="smallTitle" x="1008" y="122"></text>
+    <text class="smallTitle" x="1008" y="145"></text>
+    <text class="detail" x="1008" y="171"></text>
+    <text class="detail" x="1008" y="197"></text>
+    <text class="port" x="1008" y="219"></text>
   </g>
 
   <!-- Nextcloud -->
@@ -162,10 +148,10 @@ proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.or
     <rect x="18" y="516" width="247" height="27" rx="4" fill="#eef2f5"/>
     <rect x="18" y="544" width="247" height="27" rx="4" fill="#e2e8ed"/>
     <use xlink:href="#serverIcon" x="13" y="447" width="76" height="96"/>
-    <text class="title" x="171" y="487">Nextcloud</text>
-    <text class="detail" x="171" y="512">nxcl / nextcloud</text>
-    <text class="detail" x="171" y="538">10.67.33.30</text>
-    <text class="port" x="171" y="567">80/TCP — Web HTTP</text>
+    <text class="title" x="171" y="487"></text>
+    <text class="detail" x="171" y="512"></text>
+    <text class="detail" x="171" y="538"></text>
+    <text class="port" x="171" y="567"></text>
   </g>
 
   <!-- Base de datos Nextcloud -->
@@ -174,11 +160,11 @@ proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.or
     <rect x="18" y="713" width="247" height="27" rx="4" fill="#eef2f5"/>
     <rect x="18" y="741" width="247" height="31" rx="4" fill="#e2e8ed"/>
     <use xlink:href="#serverIcon" x="13" y="633" width="76" height="101"/>
-    <text class="title" x="171" y="663">Base de datos de</text>
-    <text class="title" x="171" y="687">Nextcloud</text>
-    <text class="detail" x="171" y="712">db-nxcl</text>
-    <text class="detail" x="171" y="738">10.67.33.35</text>
-    <text class="port" x="171" y="766">3306/TCP — MariaDB</text>
+    <text class="title" x="171" y="663"></text>
+    <text class="title" x="171" y="687"></text>
+    <text class="detail" x="171" y="712"></text>
+    <text class="detail" x="171" y="738"></text>
+    <text class="port" x="171" y="766"></text>
   </g>
 
   <!-- Switch central -->
@@ -196,10 +182,10 @@ proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.or
     <rect x="883" y="582" width="253" height="27" rx="4" fill="#eef2f5"/>
     <rect x="883" y="610" width="253" height="29" rx="4" fill="#e2e8ed"/>
     <use xlink:href="#serverIcon" x="878" y="512" width="76" height="97"/>
-    <text class="title" x="1030" y="550">GLPI</text>
-    <text class="detail" x="1030" y="576">glpi</text>
-    <text class="detail" x="1030" y="603">10.67.33.20</text>
-    <text class="port" x="1030" y="633">80/TCP — Web HTTP</text>
+    <text class="title" x="1030" y="550"></text>
+    <text class="detail" x="1030" y="576"></text>
+    <text class="detail" x="1030" y="603"></text>
+    <text class="port" x="1030" y="633"></text>
   </g>
 
   <!-- Nginx Proxy Manager -->
@@ -208,12 +194,12 @@ proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.or
     <rect x="878" y="781" width="258" height="29" rx="4" fill="#eef2f5"/>
     <rect x="878" y="811" width="258" height="42" rx="4" fill="#e2e8ed"/>
     <use xlink:href="#serverIcon" x="873" y="696" width="76" height="100"/>
-    <text class="title" x="1043" y="725">Nginx Proxy</text>
-    <text class="title" x="1043" y="747">Manager</text>
-    <text class="detail" x="1043" y="773">npm / NPM</text>
-    <text class="detail" x="1043" y="799">10.67.33.40</text>
-    <text class="compactPort" x="1043" y="825">80/TCP y 443/TCP — Web</text>
-    <text class="compactPort" x="1043" y="849">81/TCP — Admin</text>
+    <text class="title" x="1043" y="725"></text>
+    <text class="title" x="1043" y="747"></text>
+    <text class="detail" x="1043" y="773"></text>
+    <text class="detail" x="1043" y="799"></text>
+    <text class="compactPort" x="1043" y="825"></text>
+    <text class="compactPort" x="1043" y="849"></text>
   </g>
 
   <!-- DNS -->
@@ -222,10 +208,10 @@ proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.or
     <rect x="195" y="992" width="243" height="29" rx="4" fill="#eef2f5"/>
     <rect x="195" y="1022" width="243" height="34" rx="4" fill="#e2e8ed"/>
     <use xlink:href="#serverIcon" x="190" y="916" width="76" height="100"/>
-    <text class="title" x="342" y="961">DNS</text>
-    <text class="detail" x="342" y="986">dns</text>
-    <text class="detail" x="342" y="1015">10.67.33.100</text>
-    <text class="port" x="342" y="1048">53/UDP y 53/TCP — DNS</text>
+    <text class="title" x="342" y="961"></text>
+    <text class="detail" x="342" y="986"></text>
+    <text class="detail" x="342" y="1015"></text>
+    <text class="port" x="342" y="1048"></text>
   </g>
 
   <!-- RT Incus: se conserva solo la conexión vertical central -->
@@ -236,13 +222,12 @@ proyecto](!<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.or
     <path d="M578.5 1170.5L600 1192" fill="none" stroke="#087ba6" stroke-width="4.5" stroke-linecap="round" marker-end="url(#routerArrow)"/>
     <path d="M552 1192L573.5 1170.5" fill="none" stroke="#087ba6" stroke-width="4.5" stroke-linecap="round" marker-start="url(#routerArrow)"/>
     <path d="M578.5 1165.5L600 1144" fill="none" stroke="#087ba6" stroke-width="4.5" stroke-linecap="round" marker-end="url(#routerArrow)"/>
-    <text x="576" y="1260" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#111">RT Incus</text>
-    <text x="576" y="1291" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#111">10.67.33.1</text>
-    <text x="576" y="1323" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111">(Enrutamiento y NAT)</text>
+    <text x="576" y="1260" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#111"></text>
+    <text x="576" y="1291" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#111"></text>
+    <text x="576" y="1323" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" fill="#111"></text>
   </g>
 </svg>
-[Uploading diagrama-red-corregido.svg…]()
-)
+
 
 ### Esquema lógico
 
