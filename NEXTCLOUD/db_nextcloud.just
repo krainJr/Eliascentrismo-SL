@@ -5,7 +5,7 @@ DB_NEXTCLOUD_CONTAINER:="db-nxcl"
 DB_NEXTCLOUD:="nextcloud"
 DB_NEXTCLOUD_USER:= "nextcloud"
 DB_NEXTCLOUD_HOST:= "10.67.33.35" 
-DB_NEXTCLOUD_PASS:= "default"
+DB_NEXTCLOUD_PASS:= "CwUy277h50ww"
 
 nextcloud-db:
 	#!/bin/bash
